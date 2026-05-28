@@ -1,0 +1,21 @@
+{
+  "name": "harptos-calendar-miro",
+  "version": "1.0.0",
+  "description": "A miro widget for timelines using the harptos calendar from DnD",
+  "main": "index.html",
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/amelzer/harptos-calendar-miro.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/amelzer/harptos-calendar-miro/issues"
+  },
+  "homepage": "https://github.com/amelzer/harptos-calendar-miro#readme"
+}
