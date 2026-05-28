@@ -18,7 +18,7 @@ const FESTIVALS = {
   Greengrass: 122,
   Midsummer: 213,
   Highharvestide: 274,
-  FeastOfTheMoon: 335,
+  'Feast of the Moon': 335,
 };
 
 const FESTIVAL_NAMES = {
@@ -36,7 +36,7 @@ function isLeapYear(year) {
   return year % 4 === 0;
 }
 
-function normalizeDayOfYear(dayOfYear, year) {
+function validateDayOfYear(dayOfYear, year) {
   const max = isLeapYear(year) ? 366 : 365;
   if (!Number.isInteger(dayOfYear) || dayOfYear < 1 || dayOfYear > max) {
     throw new RangeError(`dayOfYear must be between 1 and ${max}`);
@@ -51,7 +51,7 @@ function getFestivalName(dayOfYear, year) {
 }
 
 function dayOfYearToHarptos(dayOfYear, year) {
-  normalizeDayOfYear(dayOfYear, year);
+  validateDayOfYear(dayOfYear, year);
 
   const festivalName = getFestivalName(dayOfYear, year);
   if (festivalName) {

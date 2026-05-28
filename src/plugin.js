@@ -30,10 +30,12 @@ async function createHarptosTimelineCard({ title, start, end, drYear }) {
     throw new Error('End date must be on or after start date');
   }
 
-  const content = buildCardText(title, startDate, endDate, drYear);
+  const safeTitle =
+    typeof title === 'string' && title.trim().length > 0 ? title.trim() : 'Untitled Event';
+  const cardTitle = buildCardText(safeTitle, startDate, endDate, drYear);
 
   await miro.board.createCard({
-    title: content,
+    title: cardTitle,
     x: 0,
     y: 0,
     style: {
@@ -43,6 +45,10 @@ async function createHarptosTimelineCard({ title, start, end, drYear }) {
 }
 
 function wireForm() {
+  if (typeof document === 'undefined') {
+    return;
+  }
+
   const form = document.getElementById('timeline-form');
   const status = document.getElementById('status');
 
@@ -57,7 +63,7 @@ function wireForm() {
 
     try {
       await createHarptosTimelineCard({
-        title: String(formData.get('title') || 'Untitled Event'),
+        title: String(formData.get('title') || ''),
         start: String(formData.get('start')),
         end: String(formData.get('end')),
         drYear: Number(formData.get('drYear')),
